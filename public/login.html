@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>SvinFin — Вход / Регистрация</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+
+	<body class="auth">
+		<header class="topbar authbar">
+			<div class="wrap topbar__inner">
+				<a class="brand" href="index.html" aria-label="Главная SvinFin">
+					<span class="brand__mark" aria-hidden="true">
+						<svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								d="M12 3c5.4 0 10 3.6 10 8.2S17.4 21 12 21 2 16.4 2 11.2 6.6 3 12 3Z"
+								fill="rgba(255,255,255,.22)"
+							/>
+							<path
+								d="M6.6 10.2c3.3-2.6 7.5-2.6 10.8 0 1.1.9 1.8 2.1 1.8 3.5 0 3-3 5.1-7.2 5.1S4.8 16.7 4.8 13.7c0-1.4.7-2.6 1.8-3.5Z"
+								fill="rgba(255,255,255,.92)"
+							/>
+							<ellipse
+								cx="10.2"
+								cy="13.6"
+								rx="1.2"
+								ry="1.5"
+								fill="rgba(7,59,90,.38)"
+							/>
+							<ellipse
+								cx="13.8"
+								cy="13.6"
+								rx="1.2"
+								ry="1.5"
+								fill="rgba(7,59,90,.38)"
+							/>
+						</svg>
+					</span>
+					<span class="brand__text"
+						>Svin<span class="brand__text--accent">Fin</span></span
+					>
+				</a>
+
+				<div class="topbar__actions">
+					<a class="btn btn--ghost" href="index.html">На главную</a>
+				</div>
+			</div>
+		</header>
+
+		<main class="authwrap">
+			<section class="authcard">
+				<div class="authcard__head">
+					<div class="authcard__badge">SvinFin ID</div>
+					<h1 class="authcard__title">Вход / Регистрация</h1>
+					<p class="authcard__sub">
+						Создайте аккаунт или войдите, чтобы увидеть сумму долга.
+					</p>
+				</div>
+
+				<div class="authform">
+					<label class="authfield">
+						<span class="authfield__label">Логин</span>
+						<input
+							id="login"
+							class="authfield__input"
+							placeholder="например: danya"
+							autocomplete="username"
+						/>
+					</label>
+
+					<label class="authfield">
+						<span class="authfield__label">Пароль</span>
+						<input
+							id="password"
+							class="authfield__input"
+							type="password"
+							placeholder="••••••••"
+							autocomplete="current-password"
+						/>
+					</label>
+
+					<div class="authactions">
+						<button
+							class="btn btn--primary btn--wide authbtn"
+							onclick="register()"
+						>
+							Создать аккаунт
+						</button>
+						<button
+							class="btn btn--ghost btn--wide authbtn"
+							onclick="loginUser()"
+						>
+							Войти
+						</button>
+					</div>
+
+					<p id="msg" class="authmsg" aria-live="polite"></p>
+				</div>
+			</section>
+		</main>
+
+		<script src="script.js"></script>
+	</body>
+</html>

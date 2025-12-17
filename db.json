@@ -1,0 +1,160 @@
+{
+  "users": [
+    {
+      "login": "goof",
+      "password": "$2b$10$cBvknwtVmRefl0El7gjegOZrBOkzlsbWCaiYsvl12RU.Eo12xWEgq",
+      "debt": 0,
+      "loans": []
+    },
+    {
+      "login": "уаыва",
+      "password": "$2b$10$SDf6Ztbz5mES8tFa9Tyhu.clQfq1Ujfe3ux081rh144VcSPyWHwiu",
+      "loans": [],
+      "debt": 0
+    },
+    {
+      "login": "sss",
+      "password": "$2b$10$wK7uDnm6wSRNtG3HdH2y7OL9Ley0IG0CfKwTyWVX2Xxqc8FMgz9Fy",
+      "loans": [
+        {
+          "id": "L1765563671042_5640",
+          "amount": 10000,
+          "days": 14,
+          "rateDaily": 0.008,
+          "fee": 1120,
+          "total": 11120,
+          "createdAt": "2025-12-12T18:21:11.042Z",
+          "status": "repaid"
+        },
+        {
+          "id": "L1765563673714_9",
+          "amount": 29000,
+          "days": 7,
+          "rateDaily": 0.008,
+          "fee": 1624,
+          "total": 30624,
+          "createdAt": "2025-12-12T18:21:13.714Z",
+          "status": "repaid"
+        },
+        {
+          "id": "L1765565188824_4740",
+          "amount": 22500,
+          "days": 21,
+          "rateDaily": 0.008,
+          "fee": 3780,
+          "total": 26280,
+          "createdAt": "2025-12-12T18:46:28.824Z",
+          "status": "repaid"
+        },
+        {
+          "id": "L1765566119388_5603",
+          "amount": 10000,
+          "days": 7,
+          "rateDaily": 0.008,
+          "fee": 560,
+          "total": 10560,
+          "createdAt": "2025-12-12T19:01:59.388Z",
+          "status": "repaid"
+        },
+        {
+          "id": "L1765566135096_1234",
+          "amount": 50000,
+          "days": 30,
+          "rateDaily": 0.008,
+          "fee": 12000,
+          "total": 62000,
+          "createdAt": "2025-12-12T19:02:15.096Z",
+          "status": "repaid"
+        },
+        {
+          "id": "L1765604057980_9511",
+          "amount": 26000,
+          "days": 3,
+          "rateDaily": 0.008,
+          "fee": 624,
+          "total": 26624,
+          "createdAt": "2025-12-13T05:34:17.980Z",
+          "status": "repaid"
+        },
+        {
+          "id": "L1765604150136_286",
+          "amount": 33000,
+          "days": 19,
+          "rateDaily": 0.008,
+          "fee": 5016,
+          "total": 38016,
+          "createdAt": "2025-12-13T05:35:50.136Z",
+          "status": "repaid"
+        },
+        {
+          "id": "L1765604161342_7569",
+          "amount": 33000,
+          "days": 16,
+          "rateDaily": 0.008,
+          "fee": 4224,
+          "total": 37224,
+          "createdAt": "2025-12-13T05:36:01.342Z",
+          "status": "repaid"
+        },
+        {
+          "id": "L1765604171810_5169",
+          "amount": 8500,
+          "days": 30,
+          "rateDaily": 0.008,
+          "fee": 2040,
+          "total": 10540,
+          "createdAt": "2025-12-13T05:36:11.810Z",
+          "status": "repaid"
+        },
+        {
+          "id": "L1765604213298_8698",
+          "amount": 5000,
+          "days": 30,
+          "rateDaily": 0.008,
+          "fee": 1200,
+          "total": 6200,
+          "createdAt": "2025-12-13T05:36:53.298Z",
+          "status": "repaid"
+        },
+        {
+          "id": "L1765607250900_1625",
+          "amount": 10000,
+          "days": 14,
+          "rateDaily": 0.008,
+          "fee": 1120,
+          "total": 11120,
+          "createdAt": "2025-12-13T06:27:30.900Z",
+          "status": "active"
+        },
+        {
+          "id": "L1765612894858_4571",
+          "amount": 18000,
+          "days": 19,
+          "rateDaily": 0.008,
+          "fee": 2736,
+          "total": 20736,
+          "createdAt": "2025-12-13T08:01:34.858Z",
+          "status": "active"
+        }
+      ],
+      "debt": 31856
+    },
+    {
+      "login": "aaa",
+      "password": "$2b$10$zTo16JjRn/NrGbfEe4pp8e35d4BbXV2wp6Z2FN0OS9nD7w4eWtiOC",
+      "loans": [
+        {
+          "id": "L1765604297682_3462",
+          "amount": 10000,
+          "days": 14,
+          "rateDaily": 0.008,
+          "fee": 1120,
+          "total": 11120,
+          "createdAt": "2025-12-13T05:38:17.682Z",
+          "status": "active"
+        }
+      ],
+      "debt": 11120
+    }
+  ]
+}

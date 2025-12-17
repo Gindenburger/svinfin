@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>SvinFin — Личный кабинет</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+
+	<body class="auth">
+		<header class="topbar authbar">
+			<div class="wrap topbar__inner">
+				<a class="brand" href="index.html" aria-label="Главная SvinFin">
+					<span class="brand__mark" aria-hidden="true">
+						<svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								d="M12 3c5.4 0 10 3.6 10 8.2S17.4 21 12 21 2 16.4 2 11.2 6.6 3 12 3Z"
+								fill="rgba(255,255,255,.22)"
+							/>
+							<path
+								d="M6.6 10.2c3.3-2.6 7.5-2.6 10.8 0 1.1.9 1.8 2.1 1.8 3.5 0 3-3 5.1-7.2 5.1S4.8 16.7 4.8 13.7c0-1.4.7-2.6 1.8-3.5Z"
+								fill="rgba(255,255,255,.92)"
+							/>
+							<ellipse
+								cx="10.2"
+								cy="13.6"
+								rx="1.2"
+								ry="1.5"
+								fill="rgba(7,59,90,.38)"
+							/>
+							<ellipse
+								cx="13.8"
+								cy="13.6"
+								rx="1.2"
+								ry="1.5"
+								fill="rgba(7,59,90,.38)"
+							/>
+						</svg>
+					</span>
+					<span class="brand__text"
+						>Svin<span class="brand__text--accent">Fin</span></span
+					>
+				</a>
+
+				<div class="topbar__actions">
+					<a class="btn btn--ghost" href="index.html">На главную</a>
+					<button class="btn btn--primary" type="button" onclick="logout()">
+						Выйти
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<main class="authwrap">
+			<section class="cabinet">
+				<div class="cabinet__left">
+					<div class="cabcard cabcard--hero">
+						<div class="cabcard__title">Личный кабинет</div>
+						<div class="cabcard__sub" id="username">Здравствуйте!</div>
+
+						<div class="cabdebt">
+							<div class="cabdebt__label">Текущий долг</div>
+							<div class="cabdebt__value">
+								<span class="mono" id="debt">0</span> ₽
+							</div>
+
+							<div class="cabdebt__actions">
+								<button
+									class="btn btn--primary btn--wide"
+									type="button"
+									onclick="openRepay()"
+								>
+									Погасить долг
+								</button>
+							</div>
+
+							<div class="cabdebt__chip">Данные обновляются автоматически</div>
+						</div>
+					</div>
+
+					<div class="cabcard">
+						<div class="cabside__title">Активные займы</div>
+						<p class="cabside__text">
+							Здесь отображаются все текущие (активные) займы.
+						</p>
+
+						<div id="loansList" class="loans"></div>
+					</div>
+				</div>
+
+				<aside class="cabinet__right">
+					<div class="cabcard cabcard--side">
+						<div class="cabside__title">Быстрые действия</div>
+						<p class="cabside__text">
+							Если данные не обновились — перезайдите или обновите страницу.
+						</p>
+
+						<div class="cabside__actions">
+							<a class="btn btn--ghost btn--wide" href="index.html"
+								>Открыть главную</a
+							>
+							<button
+								class="btn btn--primary btn--wide"
+								type="button"
+								onclick="logout()"
+							>
+								Выйти из аккаунта
+							</button>
+						</div>
+					</div>
+				</aside>
+			</section>
+		</main>
+
+		<!-- Модалка симуляции погашения -->
+		<div class="modal" id="repayModal" hidden>
+			<div
+				class="modal__backdrop"
+				onclick="closeRepay()"
+				aria-hidden="true"
+			></div>
+			<div
+				class="modal__card"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="repayTitle"
+			>
+				<div class="modal__title" id="repayTitle">Погашение долга</div>
+				<p class="modal__text" id="repayText">Подготовка платежа…</p>
+				<div class="progress">
+					<div class="progress__bar" id="repayBar"></div>
+				</div>
+				<div class="modal__actions">
+					<button class="btn btn--ghost" type="button" onclick="closeRepay()">
+						Закрыть
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>

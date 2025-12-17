@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>SvinFin — быстрые онлайн-займы</title>
+		<meta
+			name="description"
+			content="SvinFin: быстрые онлайн-займы, личный кабинет, прозрачные условия."
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+
+	<body class="home">
+		<!-- Top bar -->
+		<header class="topbar">
+			<div class="wrap topbar__inner">
+				<a class="brand" href="index.html" aria-label="Главная SvinFin">
+					<span class="brand__mark" aria-hidden="true">
+						<!-- Минималистичный “пяточок” -->
+						<svg
+							class="brand__logo"
+							viewBox="0 0 24 24"
+							role="img"
+							aria-hidden="true"
+						>
+							<path
+								d="M12 3c5.4 0 10 3.6 10 8.2S17.4 21 12 21 2 16.4 2 11.2 6.6 3 12 3Z"
+								fill="rgba(255,255,255,.22)"
+							/>
+							<path
+								d="M6.6 10.2c3.3-2.6 7.5-2.6 10.8 0 1.1.9 1.8 2.1 1.8 3.5 0 3-3 5.1-7.2 5.1S4.8 16.7 4.8 13.7c0-1.4.7-2.6 1.8-3.5Z"
+								fill="rgba(255,255,255,.92)"
+							/>
+							<ellipse
+								cx="10.2"
+								cy="13.6"
+								rx="1.2"
+								ry="1.5"
+								fill="rgba(7,59,90,.38)"
+							/>
+							<ellipse
+								cx="13.8"
+								cy="13.6"
+								rx="1.2"
+								ry="1.5"
+								fill="rgba(7,59,90,.38)"
+							/>
+						</svg>
+					</span>
+					<span class="brand__text"
+						>Svin<span class="brand__text--accent">Fin</span></span
+					>
+				</a>
+
+				<nav class="nav" aria-label="Навигация">
+					<a class="nav__link" href="#features">Преимущества</a>
+					<a class="nav__link" href="#how">Как это работает</a>
+					<a class="nav__link" href="#calc">Калькулятор</a>
+					<a class="nav__link" href="#faq">FAQ</a>
+				</nav>
+
+				<div class="topbar__actions">
+					<a class="btn btn--ghost" href="login.html">Вход</a>
+					<a class="btn btn--primary" href="login.html">Регистрация</a>
+				</div>
+
+				<button
+					class="burger"
+					type="button"
+					aria-label="Открыть меню"
+					aria-expanded="false"
+				>
+					<span></span><span></span><span></span>
+				</button>
+			</div>
+
+			<div class="wrap mobile" id="mobileMenu" hidden>
+				<a class="mobile__link" href="#features">Преимущества</a>
+				<a class="mobile__link" href="#how">Как это работает</a>
+				<a class="mobile__link" href="#calc">Калькулятор</a>
+				<a class="mobile__link" href="#faq">FAQ</a>
+				<div class="mobile__actions">
+					<a class="btn btn--ghost" href="login.html">Вход</a>
+					<a class="btn btn--primary" href="login.html">Регистрация</a>
+				</div>
+			</div>
+		</header>
+
+		<!-- Hero -->
+		<main>
+			<section class="hero wrap">
+				<div class="hero__left" data-reveal>
+					<div class="pill-row">
+						<span class="pill">Решение за 5 минут</span>
+						<span class="pill">Онлайн 24/7</span>
+						<span class="pill">Прозрачные условия</span>
+					</div>
+
+					<h1 class="h1">
+						Быстрые онлайн-займы
+						<span class="h1__accent">без лишней бюрократии</span>
+					</h1>
+
+					<p class="lead">
+						SvinFin — минималистичный сервис: регистрация за минуту, вход в
+						кабинет и понятная сумма долга.
+					</p>
+
+					<div class="hero__cta">
+						<a class="btn btn--primary btn--lg" href="login.html"
+							>Получить доступ</a
+						>
+						<a class="btn btn--ghost btn--lg" href="#calc">Рассчитать сумму</a>
+					</div>
+
+					<div class="trust">
+						<div class="trust__item">
+							<span class="trust__dot" aria-hidden="true"></span
+							><span>Шифрование данных</span>
+						</div>
+						<div class="trust__item">
+							<span class="trust__dot" aria-hidden="true"></span
+							><span>Поддержка 24/7</span>
+						</div>
+						<div class="trust__item">
+							<span class="trust__dot" aria-hidden="true"></span
+							><span>Личный кабинет</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="hero__right" data-reveal data-reveal-delay="120">
+					<div class="mock">
+						<div class="mock__top">
+							<div class="mock__dots" aria-hidden="true">
+								<span></span><span></span><span></span>
+							</div>
+							<div class="mock__title">Личный кабинет</div>
+						</div>
+
+						<div class="mock__body">
+							<div class="mock__balance">
+								<div class="mock__label">Текущий долг</div>
+								<!-- Пока не вошли — 0. После входа подтянем из API -->
+								<div class="mock__value">
+									<span class="mono" id="mockDebt">0</span> ₽
+								</div>
+								<div class="mock__chip" id="mockChip">
+									Войдите, чтобы увидеть долг
+								</div>
+							</div>
+
+							<div class="mock__grid">
+								<div class="mini">
+									<div class="mini__t">Статус</div>
+									<div class="mini__v" id="mockStatus">Гость</div>
+								</div>
+								<div class="mini">
+									<div class="mini__t">Срок</div>
+									<div class="mini__v" id="mockTerm">—</div>
+								</div>
+								<div class="mini">
+									<div class="mini__t">Ставка</div>
+									<div class="mini__v" id="mockRateMini">—</div>
+								</div>
+								<div class="mini">
+									<div class="mini__t">Платёж</div>
+									<div class="mini__v" id="mockPay">—</div>
+								</div>
+							</div>
+
+							<div class="mock__actions">
+								<a class="btn btn--primary btn--wide" href="login.html"
+									>Войти в кабинет</a
+								>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Stats -->
+			<section class="wrap stats" aria-label="Ключевые показатели" data-reveal>
+				<div class="stat">
+					<div class="stat__num">Сотни</div>
+					<div class="stat__txt">довольных клиентов</div>
+				</div>
+				<div class="stat">
+					<div class="stat__num"><span data-count="5">0</span> мин</div>
+					<div class="stat__txt">среднее решение</div>
+				</div>
+				<div class="stat">
+					<div class="stat__num"><span data-count="24">0</span>/7</div>
+					<div class="stat__txt">доступ к кабинету</div>
+				</div>
+				<div class="stat">
+					<div class="stat__num"><span data-count="100">0</span>%</div>
+					<div class="stat__txt">понятный интерфейс</div>
+				</div>
+			</section>
+
+			<!-- Features -->
+			<section class="wrap section" id="features">
+				<div class="section__head" data-reveal>
+					<h2 class="h2">Фокус на простоте и скорости</h2>
+				</div>
+
+				<div class="cards">
+					<article class="card" data-reveal>
+						<div class="card__icon" aria-hidden="true">⚡</div>
+						<h3 class="h3">Молниеносно</h3>
+						<p>Займы рассматриваются и одобряются в течение 5 минут.</p>
+
+						<div class="card__line" aria-hidden="true"></div>
+					</article>
+
+					<article class="card" data-reveal data-reveal-delay="80">
+						<div class="card__icon" aria-hidden="true">🔒</div>
+						<h3 class="h3">Безопасно</h3>
+						<p>Пароли хранятся в виде хеша, доступ к данным — через токен.</p>
+						<div class="card__line" aria-hidden="true"></div>
+					</article>
+
+					<article class="card" data-reveal data-reveal-delay="160">
+						<div class="card__icon" aria-hidden="true">🧾</div>
+						<h3 class="h3">Прозрачно</h3>
+						<p>Понятные условия, расчёт суммы и сроков прямо на главной.</p>
+						<div class="card__line" aria-hidden="true"></div>
+					</article>
+
+					<article class="card" data-reveal data-reveal-delay="240">
+						<div class="card__icon" aria-hidden="true">📱</div>
+						<h3 class="h3">Адаптивно</h3>
+						<p>Одинаково приятно на телефоне, ноутбуке и большом мониторе.</p>
+						<div class="card__line" aria-hidden="true"></div>
+					</article>
+				</div>
+			</section>
+
+			<!-- How it works -->
+			<section class="wrap section" id="how">
+				<div class="section__head" data-reveal>
+					<h2 class="h2">Как это работает</h2>
+					<p class="muted">Три простых шага, без сложных инструкций.</p>
+				</div>
+
+				<div class="steps">
+					<div class="step" data-reveal>
+						<div class="step__n">1</div>
+						<div class="step__b">
+							<h3 class="h3">Регистрация</h3>
+							<p>Создайте аккаунт за минуту — логин и пароль.</p>
+						</div>
+					</div>
+
+					<div class="step" data-reveal data-reveal-delay="100">
+						<div class="step__n">2</div>
+						<div class="step__b">
+							<h3 class="h3">Вход в кабинет</h3>
+							<p>После входа вы увидите актуальную сумму долга.</p>
+						</div>
+					</div>
+
+					<div class="step" data-reveal data-reveal-delay="200">
+						<div class="step__n">3</div>
+						<div class="step__b">
+							<h3 class="h3">Контроль и удобство</h3>
+							<p>Всё на одном экране — быстро, чисто, понятно.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Calculator -->
+			<section class="wrap section" id="calc">
+				<div class="section__head" data-reveal>
+					<h2 class="h2">Калькулятор займа</h2>
+					<p class="muted">
+						Примерный расчёт для удобства. Итоговые условия уточняйте в сервисе.
+					</p>
+				</div>
+
+				<div class="calc" data-reveal>
+					<div class="calc__left">
+						<label class="field">
+							<span>Сумма, ₽</span>
+							<div class="field__row">
+								<input
+									class="field__input"
+									id="amount"
+									type="number"
+									min="1000"
+									max="50000"
+									step="500"
+									value="10000"
+								/>
+								<span class="field__badge">1 000–50 000</span>
+							</div>
+							<input
+								class="field__range"
+								id="amountRange"
+								type="range"
+								min="1000"
+								max="50000"
+								step="500"
+								value="10000"
+							/>
+						</label>
+
+						<label class="field">
+							<span>Срок, дней</span>
+							<div class="field__row">
+								<input
+									class="field__input"
+									id="days"
+									type="number"
+									min="1"
+									max="30"
+									step="1"
+									value="14"
+								/>
+								<span class="field__badge">1–30</span>
+							</div>
+							<input
+								class="field__range"
+								id="daysRange"
+								type="range"
+								min="1"
+								max="30"
+								step="1"
+								value="14"
+							/>
+						</label>
+
+						<div class="rate">
+							<div class="rate__title">Ставка (пример)</div>
+							<div class="rate__pill">
+								<span class="mono" id="rate">0.8%</span> / день
+							</div>
+						</div>
+
+						<div class="calc__cta">
+							<a class="btn btn--primary btn--lg" href="login.html"
+								>Перейти к регистрации</a
+							>
+							<a class="btn btn--ghost btn--lg" href="login.html">Войти</a>
+						</div>
+						<div class="loan-apply">
+							<label class="check">
+								<input type="checkbox" id="agree" />
+								<span
+									>Согласен с условиями и подтверждаю оформление займа
+									(демо)</span
+								>
+							</label>
+
+							<button
+								class="btn btn--primary btn--lg btn--wide"
+								id="applyLoanBtn"
+							>
+								Оформить займ
+							</button>
+							<p class="loanmsg" id="loanMsg"></p>
+						</div>
+					</div>
+
+					<div class="calc__right">
+						<div class="result">
+							<div class="result__row">
+								<div class="result__label">Сумма займа</div>
+								<div class="result__value">
+									<span class="mono" id="resPrincipal">10 000</span> ₽
+								</div>
+							</div>
+							<div class="result__row">
+								<div class="result__label">Начисления</div>
+								<div class="result__value">
+									<span class="mono" id="resFee">1 120</span> ₽
+								</div>
+							</div>
+							<div class="result__row result__row--total">
+								<div class="result__label">Итого к возврату</div>
+								<div class="result__value">
+									<span class="mono" id="resTotal">11 120</span> ₽
+								</div>
+							</div>
+
+							<div class="badge-row" aria-hidden="true">
+								<span class="tiny-badge">UX</span>
+								<span class="tiny-badge">Fast</span>
+								<span class="tiny-badge">Clean UI</span>
+							</div>
+
+							<div class="loan-banner" id="loanBanner" hidden>
+								<div class="loan-banner__title">Займ оформлен ✅</div>
+								<div class="loan-banner__grid">
+									<div><span>Сумма</span><b id="loanBAmount">—</b></div>
+									<div><span>Срок</span><b id="loanBDays">—</b></div>
+									<div><span>Начисления</span><b id="loanBFee">—</b></div>
+									<div><span>Итого долг</span><b id="loanBTotal">—</b></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- FAQ -->
+			<section class="wrap section" id="faq">
+				<div class="section__head" data-reveal>
+					<h2 class="h2">FAQ</h2>
+				</div>
+
+				<div class="faq" data-reveal>
+					<div class="faq__item">
+						<button class="faq__q" type="button" aria-expanded="false">
+							Как работает регистрация?
+							<span class="faq__chev" aria-hidden="true"></span>
+						</button>
+						<div class="faq__a" hidden>
+							<p>
+								На странице входа создаёте логин и пароль. Данные сохраняются в
+								базе, пароль — в виде хеша.
+							</p>
+						</div>
+					</div>
+
+					<div class="faq__item">
+						<button class="faq__q" type="button" aria-expanded="false">
+							Где посмотреть сумму долга?
+							<span class="faq__chev" aria-hidden="true"></span>
+						</button>
+						<div class="faq__a" hidden>
+							<p>
+								В личном кабинете: после входа отображается текущая сумма долга.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Footer -->
+			<footer class="footer">
+				<div class="wrap footer__inner">
+					<div class="footer__col">
+						<div class="brand brand--footer">
+							<span class="brand__mark" aria-hidden="true">
+								<svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true">
+									<path
+										d="M12 3c5.4 0 10 3.6 10 8.2S17.4 21 12 21 2 16.4 2 11.2 6.6 3 12 3Z"
+										fill="rgba(255,255,255,.22)"
+									/>
+									<path
+										d="M6.6 10.2c3.3-2.6 7.5-2.6 10.8 0 1.1.9 1.8 2.1 1.8 3.5 0 3-3 5.1-7.2 5.1S4.8 16.7 4.8 13.7c0-1.4.7-2.6 1.8-3.5Z"
+										fill="rgba(255,255,255,.92)"
+									/>
+									<ellipse
+										cx="10.2"
+										cy="13.6"
+										rx="1.2"
+										ry="1.5"
+										fill="rgba(7,59,90,.38)"
+									/>
+									<ellipse
+										cx="13.8"
+										cy="13.6"
+										rx="1.2"
+										ry="1.5"
+										fill="rgba(7,59,90,.38)"
+									/>
+								</svg>
+							</span>
+							<span class="brand__text"
+								>Svin<span class="brand__text--accent">Fin</span></span
+							>
+						</div>
+						<p class="footer__muted">
+							Учебный проект. Не является публичной офертой и не предоставляет
+							финансовых услуг.
+						</p>
+					</div>
+
+					<div class="footer__col">
+						<div class="footer__title">Навигация</div>
+						<a class="footer__link" href="#features">Преимущества</a>
+						<a class="footer__link" href="#how">Как это работает</a>
+						<a class="footer__link" href="#calc">Калькулятор</a>
+						<a class="footer__link" href="login.html">Вход / Регистрация</a>
+					</div>
+
+					<div class="footer__col">
+						<div class="footer__title">Контакты</div>
+						<div class="footer__muted">support@svinfin.example</div>
+						<div class="footer__muted">+7 (000) 000-00-00</div>
+						<div class="footer__muted">Ежедневно 24/7</div>
+					</div>
+				</div>
+
+				<div class="wrap footer__bottom">
+					<span>© <span id="year"></span> SvinFin</span>
+				</div>
+			</footer>
+		</main>
+
+		<script src="home.js"></script>
+	</body>
+</html>
