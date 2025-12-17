@@ -1,8 +1,4 @@
-// server.js — версия с PostgreSQL
-// - Express + PostgreSQL (pg)
-// - Регистрация / логин (bcrypt + JWT)
-// - Множество займов на пользователя (таблица loans)
-// - Долг = сумма total по активным займам
+// server.js — версия с PostgreSQL + авто-создание таблиц
 
 require('dotenv').config()
 
@@ -23,30 +19,48 @@ const pool = new Pool({
 	connectionString: DATABASE_URL,
 })
 
-// Простой тест соединения (один раз при старте)
-pool
-	.connect()
-	.then(client => {
-		return client
-			.query('SELECT 1')
-			.then(() => {
-				console.log('Connected to PostgreSQL')
-				client.release()
-			})
-			.catch(err => {
-				client.release()
-				console.error('PostgreSQL test query error:', err.message)
-			})
-	})
-	.catch(err => {
-		console.error('PostgreSQL connection error:', err.message)
-	})
+// Создаём таблицы, если их ещё нет
+async function initDB() {
+	const client = await pool.connect()
+	try {
+		await client.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id            SERIAL PRIMARY KEY,
+        login         VARCHAR(100) UNIQUE NOT NULL,
+        password_hash TEXT NOT NULL
+      );
+    `)
+
+		await client.query(`
+      CREATE TABLE IF NOT EXISTS loans (
+        id          SERIAL PRIMARY KEY,
+        user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        amount      INTEGER NOT NULL,
+        days        INTEGER NOT NULL,
+        rate_daily  NUMERIC(6,4) NOT NULL,
+        fee         INTEGER NOT NULL,
+        total       INTEGER NOT NULL,
+        status      VARCHAR(20) NOT NULL,
+        created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        repaid_at   TIMESTAMPTZ
+      );
+    `)
+
+		console.log('PostgreSQL connected, tables ensured')
+	} catch (err) {
+		console.error('DB init error:', err)
+		throw err
+	} finally {
+		client.release()
+	}
+}
 
 const app = express()
+
 app.use(cors())
 app.use(bodyParser.json())
 
-// Статика (фронтенд)
+// статика (фронтенд)
 app.use(express.static(path.join(__dirname, 'public')))
 
 // ====== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ РАБОТЫ С БД ======
@@ -97,6 +111,7 @@ async function createLoan(userId, amount, days, rateDaily) {
      RETURNING *`,
 		[userId, principal, d, rateDaily, fee, total]
 	)
+
 	const loan = rows[0]
 	const loans = await getLoansByUserId(userId)
 	const debt = calcDebt(loans)
@@ -127,7 +142,7 @@ async function repayLoans(userId, loanId) {
 	return { loans, debt }
 }
 
-// ====== АВТОРИЗАЦИЯ (JWT) ======
+// ====== JWT / авторизация ======
 
 function getTokenFromHeader(req) {
 	const raw = req.headers.authorization || ''
@@ -212,7 +227,9 @@ app.get('/api/profile', async (req, res) => {
 			loans,
 		})
 	} catch (e) {
-		console.error('PROFILE error:', e.message)
+		if (!['NO_TOKEN', 'BAD_TOKEN', 'NO_USER'].includes(e.message)) {
+			console.error('PROFILE error:', e.message)
+		}
 		res.json({ error: 'Не авторизован' })
 	}
 })
@@ -239,18 +256,20 @@ app.post('/api/loan/apply', async (req, res) => {
 			return res.json({ error: 'Срок должен быть 1–30 дней' })
 		}
 
-		const DAILY_RATE = 0.008 // 0.8% в день, как на лендинге
+		const DAILY_RATE = 0.008 // 0.8% в день
 
 		const { loan, loans, debt } = await createLoan(user.id, A, D, DAILY_RATE)
 
 		res.json({ success: true, loan, loans, debt })
 	} catch (e) {
-		console.error('APPLY error:', e.message)
+		if (!['NO_TOKEN', 'BAD_TOKEN', 'NO_USER'].includes(e.message)) {
+			console.error('APPLY error:', e.message)
+		}
 		res.json({ error: 'Не авторизован' })
 	}
 })
 
-// Погашение займа (конкретного или всех)
+// Погашение займа (всех или конкретного)
 app.post('/api/loan/repay', async (req, res) => {
 	try {
 		const user = await getUserFromReq(req)
@@ -260,12 +279,25 @@ app.post('/api/loan/repay', async (req, res) => {
 
 		res.json({ success: true, loans, debt })
 	} catch (e) {
-		console.error('REPAY error:', e.message)
+		if (!['NO_TOKEN', 'BAD_TOKEN', 'NO_USER'].includes(e.message)) {
+			console.error('REPAY error:', e.message)
+		}
 		res.json({ error: 'Не авторизован' })
 	}
 })
 
-// ===== START SERVER =====
-app.listen(PORT, () => {
-	console.log(`Server running on port ${PORT}`)
-})
+// ====== ЗАПУСК СЕРВЕРА (после initDB) ======
+
+async function start() {
+	try {
+		await initDB() // создаём таблицы, если нужно
+		app.listen(PORT, () => {
+			console.log(`Server running on port ${PORT}`)
+		})
+	} catch (err) {
+		console.error('App start failed:', err.message)
+		process.exit(1)
+	}
+}
+
+start()
